@@ -80,7 +80,7 @@ const defaultTemplate: Template = {
       label: "Precio",
       defaultText: "$123456",
       x: 70, // Moved to left side in price box
-      y: 1165, // Positioned in price box
+      y: 1175, // Positioned in price box
       width: 210, // Reduced width to fit price box
       height: 30, // Reduced height
       fontSize: 30, // Adjusted font size

@@ -78,7 +78,7 @@ const defaultTemplate = {
       label: "Precio",
       defaultText: "$123456",
       x: 70,
-      y: 1185,
+      y: 1165,
       width: 210,
       height: 30,
       fontSize: 30,
@@ -213,9 +213,59 @@ function renderScene(params: {
   ctx.closePath()
   ctx.fill()
 
+  // price box mejorado con borde interno y sombra
+  const radius = 15; // bordes redondeados
+  const { x, y } = template.priceBox;
+  const pbWidth = 250;
+  const pbHeight = 80;
+  const offset = 10; // offset para borde interno
+
+  // --- fondo externo (gris) ---
+  ctx.fillStyle = "#656565"; // gris
+  ctx.beginPath();
+  ctx.moveTo(x + radius, y);
+  ctx.lineTo(x + pbWidth - radius, y);
+  ctx.quadraticCurveTo(x + pbWidth, y, x + pbWidth, y + radius);
+  ctx.lineTo(x + pbWidth, y + pbHeight - radius);
+  ctx.quadraticCurveTo(x + pbWidth, y + pbHeight, x + pbWidth - radius, y + pbHeight);
+  ctx.lineTo(x + radius, y + pbHeight);
+  ctx.quadraticCurveTo(x, y + pbHeight, x, y + pbHeight - radius);
+  ctx.lineTo(x, y + radius);
+  ctx.quadraticCurveTo(x, y, x + radius, y);
+  ctx.closePath();
+  ctx.fill();
+
+  // --- rectángulo interno (blanco) ---
+  ctx.fillStyle = "#656565"; // blanco
+  ctx.beginPath();
+  ctx.moveTo(x + radius + offset, y + offset);
+  ctx.lineTo(x + pbWidth - radius - offset, y + offset);
+  ctx.quadraticCurveTo(x + pbWidth - offset, y + offset, x + pbWidth - offset, y + radius + offset);
+  ctx.lineTo(x + pbWidth - offset, y + pbHeight - radius - offset);
+  ctx.quadraticCurveTo(x + pbWidth - offset, y + pbHeight - offset, x + pbWidth - radius - offset, y + pbHeight - offset);
+  ctx.lineTo(x + radius + offset, y + pbHeight - offset);
+  ctx.quadraticCurveTo(x + offset, y + pbHeight - offset, x + offset, y + pbHeight - radius - offset);
+  ctx.lineTo(x + offset, y + radius + offset);
+  ctx.quadraticCurveTo(x + offset, y + offset, x + radius + offset, y + offset);
+  ctx.closePath();
+  ctx.fill();
+
+  // --- borde interno gris suave ---
+  ctx.lineWidth = 8;
+  ctx.strokeStyle = "#cccccc";
+  ctx.stroke();
+
+  // --- sombra suave ---
+  ctx.shadowColor = "rgba(0,0,0,0.15)";
+  ctx.shadowBlur = 10;
+  ctx.shadowOffsetX = 0;
+  ctx.shadowOffsetY = 4;
+  ctx.fill(); // aplicar sombra al rectángulo blanco
+  ctx.shadowColor = "transparent"; // reset sombra
+
   // price box
-  ctx.fillStyle = secondaryColor
-  ctx.fillRect(template.priceBox.x, template.priceBox.y, template.priceBox.width, template.priceBox.height)
+  /* ctx.fillStyle = secondaryColor
+  ctx.fillRect(template.priceBox.x, template.priceBox.y, template.priceBox.width, template.priceBox.height) */
 
   // fixed text (brand)
   ctx.font = `bold 32px Arial`
@@ -523,8 +573,6 @@ export default function CanvasEditor({
     <div className="bg-gray-100 rounded-lg overflow-hidden" style={{ aspectRatio: "1080/1350" }}>
       <canvas
         ref={canvasRef}
-        // we don't set these attributes to the design resolution in DOM attributes because we
-        // control the internal buffer via resizeCanvasBuffer(); keep them present but harmless:
         width={DESIGN_W}
         height={DESIGN_H}
         className="w-full h-full cursor-move touch-none"
