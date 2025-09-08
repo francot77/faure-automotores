@@ -53,7 +53,7 @@ const defaultTemplate: Template = {
       y: 1160, // Moved to bottom frame area
       width: 450, // Reduced width
       height: 40, // Reduced height
-      fontSize: 42, // Adjusted font size
+      fontSize: 50, // Adjusted font size
       minFontSize: 28,
       fontFamily: "Arial Black",
       fill: "#ffffff",
@@ -69,7 +69,7 @@ const defaultTemplate: Template = {
       y: 1210, // Moved to bottom frame area
       width: 450, // Reduced width
       height: 60, // Adjusted height
-      fontSize: 24, // Adjusted font size
+      fontSize: 30, // Adjusted font size
       minFontSize: 16,
       fontFamily: "Arial",
       fill: "#cccccc",
@@ -80,7 +80,7 @@ const defaultTemplate: Template = {
       label: "Precio",
       defaultText: "$123456",
       x: 70, // Moved to left side in price box
-      y: 1285, // Positioned in price box
+      y: 1165, // Positioned in price box
       width: 210, // Reduced width to fit price box
       height: 30, // Reduced height
       fontSize: 30, // Adjusted font size
@@ -93,11 +93,25 @@ const defaultTemplate: Template = {
       id: "contacto",
       label: "Contacto",
       defaultText: "📍 Villa Elisa, Entre Ríos | 📞 +54 9 3447 123456",
-      x: 600, // Centered between price and right text
-      y: 1320, // Positioned at bottom of frame
+      x: 150, // Centered between price and right text
+      y: 1310, // Positioned at bottom of frame
       width: 500, // Adjusted width
       height: 30, // Reduced height
-      fontSize: 20, // Adjusted font size
+      fontSize: 26, // Adjusted font size
+      minFontSize: 14,
+      fontFamily: "Arial",
+      fill: "#cccccc",
+      align: "left",
+    },
+    {
+      id: "instagram",
+      label: "Instagram",
+      defaultText: "📷Faure Automotores",
+      x: 800, // Centered between price and right text
+      y: 1310, // Positioned at bottom of frame
+      width: 500, // Adjusted width
+      height: 30, // Reduced height
+      fontSize: 26, // Adjusted font size
       minFontSize: 14,
       fontFamily: "Arial",
       fill: "#cccccc",
@@ -161,10 +175,10 @@ export default function InstagramEditor() {
       const slot = defaultTemplate.textSlots.find((s) => s.id === id)
       if (!slot) return
 
-      const newFontSize = calculateFontSize(newText, slot)
+      /* const newFontSize = calculateFontSize(newText, slot) */
 
-      setTextData((prev) =>
-        prev.map((item) => (item.id === id ? { ...item, text: newText, fontSize: newFontSize } : item)),
+      setTextData(prev =>
+        prev.map(item => item.id === id ? { ...item, text: newText } : item)
       )
     },
     [calculateFontSize],
