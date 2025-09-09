@@ -90,7 +90,7 @@ const defaultTemplate = {
     {
       id: "contacto",
       label: "Contacto",
-      defaultText: "📍 Villa Elisa, Entre Ríos | 📞 +54 9 3447 123456",
+      defaultText: "📍 Villa Elisa, Entre Ríos | 📞 3447-642330",
       x: 580,
       y: 1320,
       width: 500,
